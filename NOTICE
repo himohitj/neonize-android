@@ -1,0 +1,13 @@
+neonize-android
+
+This repository redistributes builds of goneonize, the Go library of neonize
+(https://github.com/krypton-byte/neonize), Copyright krypton-byte and contributors,
+licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Changes made to neonize 0.12.4 (goneonize/main.go and a new file, android.go):
+- android.go adds applyAndroidPayload(), which sets whatsmeow's client payload to an
+  Android phone (platform ANDROID, device SM-G900F, Samsung, Android 14, current
+  WhatsApp version) and removes the web info. These are the settings of watgbridge's
+  `client_mode: android` (https://github.com/akshettrj/watgbridge).
+- main.go calls it right after the device props are merged, only when the caller asks
+  for DeviceProps.ANDROID_PHONE. Every other behaviour is unchanged.
